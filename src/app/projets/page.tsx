@@ -12,6 +12,7 @@ interface Project {
   description: string;
   image: string;
   color: string;
+  screenshot?: boolean;
   role?: string;
   highlights?: string[];
   link?: string;
@@ -26,7 +27,8 @@ const projects: Project[] = [
     status: "Piloté",
     technologies: ["Product Management", "Analytics", "Funnels"],
     description: "Outil d’analytique web pour les agences qui gèrent les sites de leurs clients. Il réunit cartes de chaleur, entonnoirs de conversion et suivi des erreurs dans des espaces dédiés à chaque client. J’ai été responsable de la phase de test et de l’implémentation de la fonctionnalité de funnel.",
-    image: "",
+    image: "/Projets/sessio.png",
+    screenshot: true,
     color: "from-blue-600 to-cyan-600",
     role: "Product Manager",
     link: "https://sessio.flamme.work/",
@@ -40,7 +42,8 @@ const projects: Project[] = [
     status: "Piloté",
     technologies: ["Product Discovery", "Figma", "Prototypage"],
     description: "Application de suivi du cycle menstruel destinée aux adolescentes, avec suivi des symptômes et de l’humeur, prédictions et contenus éducatifs. J’ai cadré le produit, communiqué sa vision, mené les entretiens de discovery et conçu le prototype.",
-    image: "",
+    image: "/Projets/naya.png",
+    screenshot: true,
     color: "from-purple-600 to-pink-600",
     role: "Product Manager",
     link: "https://naya.flamme.work/",
@@ -54,12 +57,26 @@ const projects: Project[] = [
     status: "Piloté",
     technologies: ["Product Ownership", "Backlog", "Agile"],
     description: "Application de suivi de l’état du réseau électrique par zone à partir des signalements des utilisateurs. En tant que Product Manager et Product Owner, j’ai porté la conception du besoin à la mise en ligne, notamment la priorisation du backlog.",
-    image: "",
+    image: "/Projets/lumy.png",
+    screenshot: true,
     color: "from-teal-600 to-emerald-600",
     role: "Product Manager · Product Owner",
     link: "https://elect-alert.flamme.work/",
     linkType: "website",
     highlights: ["Définition du besoin", "Priorisation du backlog", "Suivi jusqu’à la mise en ligne"]
+  },
+  {
+    id: 104,
+    title: "Site web du CDHD",
+    category: "Web",
+    status: "Terminé",
+    technologies: ["Développement web", "Interface web"],
+    description: "Site du Cercle des droits de l’Homme et de développement (CDHD), une organisation engagée dans la promotion et la protection des droits humains. J’ai développé le site en tant que prestataire. Il présente notamment les programmes, les projets, les actualités et les informations de contact de l’organisation.",
+    image: "/Projets/cdhd.png",
+    screenshot: true,
+    color: "from-cyan-600 to-blue-700",
+    link: "https://cdhd-congo.org/",
+    linkType: "website"
   },
   {
     id: 1,
@@ -355,12 +372,12 @@ export default function ProjetsPage() {
                 style={{ animationDelay: `${Math.min(index, 4) * 0.05}s` }}
               >
                 {/* Image Container */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
                   {project.image ? <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="object-cover"
+                    className={project.screenshot ? "object-contain" : "object-cover"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     priority={index < 4}
                   /> : <ProductCover project={project} />}
@@ -399,15 +416,16 @@ export default function ProjetsPage() {
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal Header Image */}
-                <div className="relative h-40 sm:h-64 md:h-80 overflow-hidden rounded-t-xl sm:rounded-t-2xl">
+                <div className="relative h-40 sm:h-64 md:h-80 overflow-hidden rounded-t-xl sm:rounded-t-2xl bg-slate-950">
                   {selectedProject.image ? <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
                     fill
-                    className="object-cover"
+                    className={selectedProject.screenshot ? "object-contain" : "object-cover"}
+                    sizes="(max-width: 1024px) 95vw, 896px"
                     priority
                   /> : <ProductCover project={selectedProject} />}
-                  <div className={`absolute inset-0 bg-gradient-to-t ${selectedProject.color} opacity-30`}></div>
+                  {!selectedProject.screenshot && <div className={`absolute inset-0 bg-gradient-to-t ${selectedProject.color} opacity-30`}></div>}
                   
                   {/* Close Button */}
                   <button
