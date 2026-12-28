@@ -7,6 +7,7 @@ export interface Project {
   description: string;
   image?: string;
   role?: string;
+  summary?: string;
   theme?: string;
   color: string;
   link?: string;
@@ -95,18 +96,21 @@ export const projects: Project[] = [
 ,
   {
     id: 8, title: "Sessio", category: "Produits", status: "Piloté",
+    summary: "Analytique web pour les agences et leurs clients.",
     technologies: ["Product Analytics", "Funnels", "Tests"],
     description: "Outil d’analytique web destiné aux agences qui gèrent les sites de leurs clients. Il propose des heatmaps, des funnels et le suivi des erreurs, avec un espace par client. J’ai pris en charge la phase de test et l’implémentation de la fonctionnalité de funnel pour analyser les parcours visiteurs.",
     role: "Product Manager · Tests et fonctionnalité funnel", theme: "sessio", color: "from-blue-600 to-blue-700", link: "https://sessio.flamme.work/", linkType: "website"
   },
   {
     id: 9, title: "Naya", category: "Produits", status: "Piloté",
+    summary: "Suivi du cycle menstruel et contenus éducatifs pour les adolescentes.",
     technologies: ["Product Discovery", "Vision produit", "Prototypage"],
     description: "Application de suivi du cycle menstruel pour les adolescentes, avec contenus éducatifs et données privées. Je suis intervenu du cadrage au prototype, en portant la vision produit, en menant les entretiens de discovery et en concevant le prototype.",
     role: "Product Manager · Discovery et prototype", theme: "naya", color: "from-purple-600 to-purple-700", link: "https://naya.flamme.work/", linkType: "website"
   },
   {
     id: 10, title: "Lumy", category: "Produits", status: "Piloté",
+    summary: "Suivi du réseau électrique à partir des signalements locaux.",
     technologies: ["Product Ownership", "Backlog", "Priorisation"],
     description: "Application de suivi en temps réel de l’état du réseau électrique par zone à partir des signalements utilisateurs. En tant que Product Manager et Product Owner, j’ai pris en charge le cadrage, la définition des besoins et la priorisation du backlog jusqu’à la mise en ligne.",
     role: "Product Manager · Product Owner", theme: "lumy", color: "from-teal-600 to-teal-700", link: "https://elect-alert.flamme.work/", linkType: "website"
