@@ -9,7 +9,7 @@ interface TimelineItem {
 
 const timelineData: TimelineItem[] = [
   {
-    year: "Depuis 2021",
+    year: "2021 – 2024",
     title: "Licence Professionnelle en Informatique",
     place: "CFI-CIRAS / Brazzaville",
     description: "Formation approfondie en développement et conception de systèmes. Programmation avancée, bases de données, architectures logicielles, méthodologies agiles, tests et sécurité informatique. Projets pratiques en équipe."
@@ -27,10 +27,28 @@ const timelineData: TimelineItem[] = [
     description: "Tenue de stands lors d'événements, participation à la rédaction d'œuvres, contribution aux tâches d'édition."
   },
   {
+    year: "2025",
+    title: "Skills Academy",
+    place: "MTN",
+    description: "Programme de formation rejoint en 2025, à l’origine de mon parcours de stage en développement logiciel."
+  },
+  {
     year: "Juin 2025 - Septembre 2025",
     title: "Développeur Fullstack Stagiaire",
-    place: "CABINET CEPI / Brazzaville",
-    description: "Développement frontend web et mobile, contribution backend et conception de bases de données, intégration front-end / back-end, tests logiciels et assurance qualité."
+    place: "CABINET CEIPI / Brazzaville",
+    description: "Développement frontend web et mobile, contribution backend et conception de bases de données, intégration front-end / back-end et tests logiciels."
+  },
+  {
+    year: "2026",
+    title: "Prestataire web",
+    place: "CDHD / Brazzaville",
+    description: "Contribution en tant que prestataire à un projet de site web pour le CDHD."
+  },
+  {
+    year: "Depuis juin 2026",
+    title: "Formation en Product Management",
+    place: "Akieni Academy / Brazzaville",
+    description: "Approfondissement des pratiques agiles, de la stratégie produit, de la Product Discovery à la Product Delivery, ainsi que du Product Analytics et du leadership."
   }
 ];
 

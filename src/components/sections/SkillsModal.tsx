@@ -104,6 +104,15 @@ const SkillsModal: React.FC<SkillsModalProps> = ({ isOpen, onClose }) => {
         title=""
       >
         <div className="skills-modal-content max-h-[70vh] overflow-y-auto pr-2">
+          <section className="mb-6 rounded-2xl border border-blue-400/30 bg-blue-500/10 p-6">
+            <h3 className="text-xl font-bold text-blue-300 mb-3">Product Management</h3>
+            <p className="text-sm text-gray-300 mb-4">Compétences produit et agiles développées à travers la formation et les projets.</p>
+            <ul className="flex flex-wrap gap-2">
+              {['Vision produit', 'Product Discovery', 'Priorisation RICE', 'Roadmap et OKR', 'Product Backlog', 'Scrum', 'Entretiens utilisateurs', 'Cahier des charges', 'Figma', 'Jira', 'Miro', 'Notion'].map(skill => (
+                <li key={skill} className="rounded-full border border-blue-300/25 bg-gray-900/40 px-3 py-1.5 text-sm text-blue-100">{skill}</li>
+              ))}
+            </ul>
+          </section>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {Object.entries(skillCategories).map(([category, data]) => (
               <div 

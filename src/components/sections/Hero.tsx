@@ -151,7 +151,7 @@ const Hero: React.FC = () => {
                   <div className="relative w-full h-full rounded-full overflow-hidden shadow-2xl float-animation">
                     <Image
                       src={heroData.profileImage}
-                      alt="Jovic BATA-NGUIMBI - Software Engineer"
+                      alt="Jovic BATA-NGUIMBI - Product Manager"
                       fill
                       className="object-cover object-[center_-20px]"
                       priority
@@ -166,7 +166,7 @@ const Hero: React.FC = () => {
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    Software
+                    Product
                   </div>
 
                   <div className="absolute -bottom-4 -left-4 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full shadow-lg text-white text-sm font-semibold flex items-center gap-2" style={{ animation: 'bounce 1s infinite 0.5s' }}>

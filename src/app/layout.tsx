@@ -15,16 +15,16 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Jovic BATA-NGUIMBI Portfolio - Software Engineer",
-  description: "Portfolio personnel de Jovic BATA-NGUIMBI - Software Engineer. Découvrez mes projets et mes compétences en développement web.",
-  keywords: ["portfolio", "designer", "développeur", "web", "animation", "créatif"],
+  title: "Jovic BATA-NGUIMBI | Product Manager & Software Engineer",
+  description: "Portfolio de Jovic BATA-NGUIMBI, Product Manager junior et développeur logiciel. Découvrez son parcours et ses produits.",
+  keywords: ["portfolio", "Product Manager", "Product Owner", "développeur", "agile"],
   authors: [{ name: "Jovic BATA-NGUIMBI" }],
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Jovic BATA-NGUIMBI Portfolio - Software Engineer",
-    description: "Portfolio personnel de Jovic BATA-NGUIMBI - Software Engineer",
+    title: "Jovic BATA-NGUIMBI | Product Manager & Software Engineer",
+    description: "Parcours, produits et projets de Jovic BATA-NGUIMBI.",
     type: "website",
     locale: "fr_FR",
   },

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 interface Project {
@@ -12,11 +12,55 @@ interface Project {
   description: string;
   image: string;
   color: string;
+  role?: string;
+  highlights?: string[];
   link?: string;
   linkType?: 'website' | 'github';
 }
 
 const projects: Project[] = [
+  {
+    id: 101,
+    title: "Sessio",
+    category: "Produit",
+    status: "Piloté",
+    technologies: ["Product Management", "Analytics", "Funnels"],
+    description: "Outil d’analytique web pour les agences qui gèrent les sites de leurs clients. Il réunit cartes de chaleur, entonnoirs de conversion et suivi des erreurs dans des espaces dédiés à chaque client. J’ai été responsable de la phase de test et de l’implémentation de la fonctionnalité de funnel.",
+    image: "",
+    color: "from-blue-600 to-cyan-600",
+    role: "Product Manager",
+    link: "https://sessio.flamme.work/",
+    linkType: "website",
+    highlights: ["Tests de la fonctionnalité", "Implémentation du funnel"]
+  },
+  {
+    id: 102,
+    title: "Naya",
+    category: "Produit",
+    status: "Piloté",
+    technologies: ["Product Discovery", "Figma", "Prototypage"],
+    description: "Application de suivi du cycle menstruel destinée aux adolescentes, avec suivi des symptômes et de l’humeur, prédictions et contenus éducatifs. J’ai cadré le produit, communiqué sa vision, mené les entretiens de discovery et conçu le prototype.",
+    image: "",
+    color: "from-purple-600 to-pink-600",
+    role: "Product Manager",
+    link: "https://naya.flamme.work/",
+    linkType: "website",
+    highlights: ["Cadrage et vision produit", "Entretiens utilisateurs", "Conception du prototype"]
+  },
+  {
+    id: 103,
+    title: "Lumy",
+    category: "Produit",
+    status: "Piloté",
+    technologies: ["Product Ownership", "Backlog", "Agile"],
+    description: "Application de suivi de l’état du réseau électrique par zone à partir des signalements des utilisateurs. En tant que Product Manager et Product Owner, j’ai porté la conception du besoin à la mise en ligne, notamment la priorisation du backlog.",
+    image: "",
+    color: "from-teal-600 to-emerald-600",
+    role: "Product Manager · Product Owner",
+    link: "https://elect-alert.flamme.work/",
+    linkType: "website",
+    highlights: ["Définition du besoin", "Priorisation du backlog", "Suivi jusqu’à la mise en ligne"]
+  },
   {
     id: 1,
     title: "Refonte de site web",
@@ -97,9 +141,53 @@ const projects: Project[] = [
   }
 ];
 
+function ProductCover({ project }: { project: Project }) {
+  return (
+    <div className={`product-cover bg-gradient-to-br ${project.color}`} aria-hidden="true">
+      <div className="product-cover-panel">
+        <span className="product-cover-kicker">ÉTUDE PRODUIT</span>
+        <span className="product-cover-title">{project.title}</span>
+        <span className="product-cover-line" />
+      </div>
+    </div>
+  );
+}
+
 export default function ProjetsPage() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<string>('all');
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    const focusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>('button, a[href], [tabindex="0"]') ?? []);
+    focusable()[0]?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedProject(null);
+      if (event.key === 'Tab') {
+        const items = focusable();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, [selectedProject]);
 
   const filteredProjects = filter === 'all' 
     ? projects 
@@ -128,14 +216,14 @@ export default function ProjetsPage() {
           animation: slideUp 0.6s ease-out forwards;
         }
         
-        .project-card {
+        .portfolio-card {
           background: rgba(255, 255, 255, 0.05);
           backdrop-filter: blur(20px);
           border: 1px solid rgba(255, 255, 255, 0.1);
           transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        .project-card:hover {
+        .portfolio-card:hover {
           transform: translateY(-8px);
           background: rgba(255, 255, 255, 0.08);
           border-color: rgba(59, 130, 246, 0.3);
@@ -204,7 +292,7 @@ export default function ProjetsPage() {
         }
 
         .modal-content {
-          background: rgba(255, 255, 255, 0.08);
+          background: #182235;
           backdrop-filter: blur(30px);
           border: 1px solid rgba(255, 255, 255, 0.15);
           box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
@@ -222,7 +310,7 @@ export default function ProjetsPage() {
       `}</style>
 
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-        <div className="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
           
           {/* Header */}
           <div className="text-center mb-16 animate-fade-in">
@@ -235,8 +323,7 @@ export default function ProjetsPage() {
               Mes <span className="text-blue-600">Projets</span>
             </h1>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-              Explorez mes réalisations : applications web innovantes, jeux vidéo créatifs 
-              et solutions desktop performantes.
+              Découvrez mes études produit, applications web et autres réalisations numériques.
             </p>
           </div>
 
@@ -246,6 +333,7 @@ export default function ProjetsPage() {
               <button
                 key={category}
                 onClick={() => setFilter(category)}
+                aria-pressed={filter === category}
                 className={`filter-btn px-6 py-2.5 rounded-full font-semibold transition-all duration-300 ${
                   filter === category
                     ? 'active text-white'
@@ -258,45 +346,39 @@ export default function ProjetsPage() {
           </div>
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6" aria-live="polite">
             {filteredProjects.map((project, index) => (
               <button
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="project-card rounded-lg sm:rounded-xl lg:rounded-2xl overflow-hidden animate-fade-in group h-full aspect-square"
-                style={{ animationDelay: `${0.3 + index * 0.1}s` }}
+                className="portfolio-card rounded-xl overflow-hidden animate-fade-in group text-left"
+                style={{ animationDelay: `${Math.min(index, 4) * 0.05}s` }}
               >
                 {/* Image Container */}
-                <div className="relative w-full h-full">
-                  <Image
+                <div className="relative w-full aspect-[16/10] overflow-hidden">
+                  {project.image ? <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     priority={index < 4}
-                  />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-20`}></div>
+                  /> : <ProductCover project={project} />}
                   
                   {/* Overlay au hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-end justify-between p-3 sm:p-4">
+                  <div className="absolute top-3 right-3">
                     {/* Status Badge */}
-                    <div className={`status-badge text-xs sm:text-sm ${project.status === 'Terminé' ? 'status-done' : 'status-progress'}`}>
-                      <span className="w-1.5 h-1.5 rounded-full" style={{background: project.status === 'Terminé' ? '#86efac' : '#fcd34d'}}></span>
+                    <div className={`status-badge text-xs sm:text-sm ${project.status !== 'En cours' ? 'status-done' : 'status-progress'}`}>
+                      <span className="w-1.5 h-1.5 rounded-full" style={{background: project.status !== 'En cours' ? '#86efac' : '#fcd34d'}}></span>
                       {project.status}
                     </div>
 
-                    {/* Title et infos en bas */}
-                    <div className="text-left w-full">
-                      <h3 className="text-sm sm:text-base lg:text-lg font-bold text-white mb-0.5 sm:mb-1 line-clamp-2">{project.title}</h3>
-                      <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-300">
-                        <svg className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6.5L8 4" />
-                        </svg>
-                        <span className="truncate">{project.category}</span>
-                      </div>
-                    </div>
                   </div>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-2">{project.category} {project.role && `· ${project.role}`}</p>
+                  <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
+                  <span className="text-sm text-gray-300 group-hover:text-blue-300">Voir le projet →</span>
                 </div>
               </button>
             ))}
@@ -309,22 +391,27 @@ export default function ProjetsPage() {
               onClick={() => setSelectedProject(null)}
             >
               <div 
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-dialog-title"
                 className="modal-content rounded-xl sm:rounded-2xl max-w-4xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal Header Image */}
                 <div className="relative h-40 sm:h-64 md:h-80 overflow-hidden rounded-t-xl sm:rounded-t-2xl">
-                  <Image
+                  {selectedProject.image ? <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
                     fill
                     className="object-cover"
                     priority
-                  />
+                  /> : <ProductCover project={selectedProject} />}
                   <div className={`absolute inset-0 bg-gradient-to-t ${selectedProject.color} opacity-30`}></div>
                   
                   {/* Close Button */}
                   <button
+                    aria-label="Fermer le projet"
                     onClick={() => setSelectedProject(null)}
                     className="absolute top-3 sm:top-4 right-3 sm:right-4 w-9 sm:w-10 h-9 sm:h-10 bg-gray-900/60 hover:bg-gray-900/80 rounded-full flex items-center justify-center text-white transition-all duration-200 backdrop-blur-sm border border-gray-700/50 hover:border-gray-600/50"
                   >
@@ -338,10 +425,10 @@ export default function ProjetsPage() {
                 <div className="p-4 sm:p-6 md:p-8 lg:p-10">
                   {/* Title Section */}
                   <div className="mb-4 sm:mb-6">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2 sm:mb-3">{selectedProject.title}</h2>
+                    <h2 id="project-dialog-title" className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2 sm:mb-3">{selectedProject.title}</h2>
                     <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                      <div className={`status-badge text-xs sm:text-sm ${selectedProject.status === 'Terminé' ? 'status-done' : 'status-progress'}`}>
-                        <span className="w-1.5 h-1.5 rounded-full" style={{background: selectedProject.status === 'Terminé' ? '#86efac' : '#fcd34d'}}></span>
+                      <div className={`status-badge text-xs sm:text-sm ${selectedProject.status !== 'En cours' ? 'status-done' : 'status-progress'}`}>
+                        <span className="w-1.5 h-1.5 rounded-full" style={{background: selectedProject.status !== 'En cours' ? '#86efac' : '#fcd34d'}}></span>
                         {selectedProject.status}
                       </div>
                       <div className="flex items-center gap-1.5 sm:gap-2 text-gray-400 text-xs sm:text-sm">
@@ -357,10 +444,18 @@ export default function ProjetsPage() {
                   <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8">
                     {selectedProject.description}
                   </p>
+                  {selectedProject.highlights && (
+                    <div className="mb-6">
+                      <h3 className="text-lg font-bold text-white mb-3">Contributions</h3>
+                      <ul className="list-disc pl-5 space-y-1 text-gray-300">
+                        {selectedProject.highlights.map(item => <li key={item}>{item}</li>)}
+                      </ul>
+                    </div>
+                  )}
                   
                   {/* Technologies */}
                   <div className="mb-6 sm:mb-8">
-                    <h3 className="text-base sm:text-lg font-bold text-white mb-3 sm:mb-4">Technologies utilisées</h3>
+                    <h3 className="text-base sm:text-lg font-bold text-white mb-3 sm:mb-4">{selectedProject.role ? 'Méthodes et domaines' : 'Technologies utilisées'}</h3>
                     <div className="flex flex-wrap gap-2 sm:gap-3">
                       {selectedProject.technologies.map((tech, index) => (
                         <span key={index} className="tech-badge text-xs sm:text-sm">

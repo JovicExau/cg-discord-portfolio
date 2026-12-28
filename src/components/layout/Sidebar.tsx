@@ -139,7 +139,7 @@ const Sidebar: React.FC = () => {
 
               <div className="text-center space-y-0.5">
                 <h2 className="text-sm font-bold text-white tracking-wide">Jovic BATA-NGUIMBI</h2>
-                <p className="text-xs text-blue-400 font-medium tracking-widest uppercase">Software Engineer</p>
+                <p className="text-xs text-blue-400 font-medium tracking-widest uppercase">Product Manager</p>
               </div>
             </div>
 
@@ -204,7 +204,7 @@ const Sidebar: React.FC = () => {
             </div>
 
             <p className="text-xs text-gray-600 text-center leading-relaxed">
-              © 2024 Jovic BATA-NGUIMBI
+              © {new Date().getFullYear()} Jovic BATA-NGUIMBI
             </p>
           </div>
 

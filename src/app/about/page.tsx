@@ -60,7 +60,7 @@ export default function AboutPage() {
               À Propos de <span className="text-blue-600">Moi</span>
             </h1>
             <p className="text-base text-gray-300 max-w-2xl mx-auto">
-              Développeur logiciel passionné par la construction d&apos;expériences numériques exceptionnelles et innovantes.
+              Product Manager junior et développeur logiciel, avec un intérêt pour les produits centrés sur les utilisateurs.
             </p>
           </div>
 
@@ -94,15 +94,13 @@ export default function AboutPage() {
                 </h2>
                 <div className="space-y-2">
                   <p className="text-gray-300 text-base leading-relaxed">
-                    Passionné par le développement logiciel, je suis un développeur junior motivé 
-                    à concevoir des applications performantes et utiles qui résolvent des problèmes réels.
+                    Formé en informatique, j&apos;ai rejoint en 2025 le programme Skills Academy de MTN. Cette étape m&apos;a conduit à un stage chez CEIPI, où j&apos;ai contribué au développement web et mobile.
                   </p>
                   <p className="text-gray-300 text-base leading-relaxed">
-                    Avec une formation académique solide en informatique et une première expérience 
-                    pratique en startup et agences, je souhaite contribuer activement à des projets innovants.
+                    En 2026, j&apos;ai travaillé comme prestataire pour le CDHD sur un projet de site web, puis j&apos;ai rejoint Akieni Academy pour approfondir le Product Management.
                   </p>
                   <p className="text-gray-300 text-base leading-relaxed">
-                    Ma curiosité, ma rigueur et ma volonté d&apos;apprentissage continu me permettent d&apos;évoluer rapidement dans le domaine du développement.
+                    Mon parcours technique nourrit aujourd&apos;hui mon approche produit. Je m&apos;intéresse à la recherche utilisateur, à la vision produit et à la priorisation des besoins avec les équipes.
                   </p>
                 </div>
               </div>
