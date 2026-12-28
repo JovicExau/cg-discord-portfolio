@@ -92,7 +92,6 @@ const Hero: React.FC = () => {
               {/* Main heading */}
               <div className="space-y-3">
                 <div>
-                  <p className="text-blue-600 font-semibold text-lg mb-2">Bienvenue 👋</p>
                   <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-2">
                     Je suis <span className="gradient-text">{heroData.name}</span>
                   </h1>
@@ -163,17 +162,17 @@ const Hero: React.FC = () => {
 
                   {/* Floating badges */}
                   <div className="absolute -top-4 -right-4 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full shadow-lg text-white text-sm font-semibold flex items-center gap-2 animate-bounce">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 19V5m0 14h16M8 15l4-5 4 2 4-7" />
                     </svg>
-                    Product
+                    Product Manager
                   </div>
 
                   <div className="absolute -bottom-4 -left-4 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full shadow-lg text-white text-sm font-semibold flex items-center gap-2" style={{ animation: 'bounce 1s infinite 0.5s' }}>
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-12-4 16" />
                     </svg>
-                    Innovant
+                    Software Engineer
                   </div>
                 </div>
 

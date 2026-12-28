@@ -1,5 +1,4 @@
 import React from 'react';
-import ContactForm from '@/components/forms/ContactForm';
 import Icon from '@/components/ui/Icon';
 
 export default function ContactPage() {
@@ -17,7 +16,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-slide-up">
+        <div className="max-w-2xl mx-auto animate-slide-up">
           {/* Contact Info */}
           <div className="space-y-6">
             <div>
@@ -111,10 +110,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div>
-            <ContactForm />
-          </div>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ export const heroData: HeroData = {
   name: "Jovic BATA-NGUIMBI",
   title: "Product Manager Junior · Software Engineer",
   subtitle: "Vision produit, agilité et développement logiciel",
-  description: "Product Manager junior issu du développement logiciel, je relie les besoins utilisateurs aux solutions techniques. De la discovery à la delivery, je contribue au cadrage, à la priorisation et à la coordination des équipes pour construire des produits utiles.",
+  description: "Passionné par le développement logiciel, je suis ingénieur logiciel et Product Manager junior. Ma formation en informatique et mes premières expériences me permettent de concevoir des applications utiles et performantes, tout en reliant les besoins utilisateurs aux solutions techniques. Curieux et rigoureux, je continue à développer mes compétences en agilité, en développement et en gestion de produit pour contribuer à des projets innovants.",
   email: "Jovicbata045@gmail.com",
   profileImage: "/images/new.png",
   backgroundImage: "/images/hero-bg.jpg",

@@ -99,7 +99,7 @@ const Sidebar: React.FC = () => {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-0 h-screen w-64 z-50 transform transition-transform duration-300 ease-in-out sidebar-glow',
+          'fixed left-0 top-0 h-screen w-64 z-50 overflow-y-auto scrollbar-hide transform transition-transform duration-300 ease-in-out sidebar-glow',
           'lg:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
@@ -139,7 +139,7 @@ const Sidebar: React.FC = () => {
 
               <div className="text-center space-y-0.5">
                 <h2 className="text-sm font-bold text-white tracking-wide">Jovic BATA-NGUIMBI</h2>
-                <p className="text-xs text-blue-400 font-medium tracking-widest uppercase">Product Manager</p>
+                <p className="text-xs text-blue-400 font-medium tracking-widest uppercase">Software Engineer</p>
               </div>
             </div>
 
@@ -148,8 +148,7 @@ const Sidebar: React.FC = () => {
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 px-4 overflow-y-auto">
-            <p className="text-xs font-semibold text-gray-600 uppercase tracking-widest px-3 mb-3">Menu</p>
+          <nav aria-label="Navigation principale" className="flex-1 px-4 overflow-y-auto scrollbar-hide">
             <ul className="space-y-1">
               {navigationItems.map((item) => {
                 const isActive = pathname === item.href;
