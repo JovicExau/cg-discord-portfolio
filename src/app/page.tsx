@@ -1,2 +1,10 @@
-import Hero from "@/components/sections/Hero";
-export default function Page() { return <Hero/>; }
+import Hero from '@/components/sections/Hero';
+
+export default function Page() {
+  return (
+    <>
+ 
+      <Hero />
+    </>
+  );
+}
